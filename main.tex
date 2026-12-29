@@ -1,0 +1,58 @@
+\pdftrailerid{}
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\evidence}[1]{\ignorespaces}
+\input{reader-annotations}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfsubject={Identification of classical Weyl laws from arc counts},
+ pdfkeywords={Weyl integration, random matrices, gap probabilities, eigenvalue counts}}
+\title{One Arc Count Probability Determines a Classical Weyl Law}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the folded eigenangle law of independent classical Weyl
+blocks with $n$ angles in total. We keep the distances from zero in
+$[0,\pi]$ and forget their order. How much of
+their joint law can one recover from the number in a single arc?
+For any prime $q>2n(n+1)+1$, any integer $0<p<q$ and any prescribed
+count $k$ from zero to $n$, the exact probability of $k$ angles below
+$p\pi/q$ determines the entire folded law. The proof separates Fourier
+terms by the number of coordinates they involve, then recovers the
+blocks up to the classical odd unitary identity. At a uniformly random
+radius in $[1,2]$, $O(n^{7/2})$ bits after the binary point in both inputs suffice
+with probability at least $0.99$. Sampling can be expensive even when
+each draw reveals both extreme angles. For some pairs of symplectic
+block laws, distinguishing them with error at most one third requires
+$\exp(\Omega(n^{1/4}\sqrt{\log n}))$ draws in expectation.
+\end{abstract}
+
+\input{gap}
+\input{extremes}
+\input{disclosure}
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

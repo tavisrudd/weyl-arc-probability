@@ -1,0 +1,184 @@
+\ReaderSymbol{sec:gap}{n}{Total dimension}{Positive integer}{Number of coordinates before folding.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{m}{Block size}{Positive integer}{Number of coordinates in one block.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{z_i}{Coordinate}{Unit complex number}{Circle coordinate with index $i$.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{\theta_i}{Angle}{Real number}{Argument of a circle coordinate modulo $2\pi$.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{e_i}{Unit vector}{Integer vector}{Standard basis vector with the indicated index, $i$ or $j$.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{i}{Coordinate index}{Integer}{Ranges from one to the dimension in use.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{j}{Second index}{Integer}{Indexes a coordinate in a root pair.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{\alpha}{Positive root}{Integer vector}{Exponent of a factor of the block product.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{A_m}{Difference block}{Root list}{Pair differences on $m$ coordinates.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{B_m}{Short-root block}{Root list}{Pair roots with single roots $e_i$.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{C_m}{Long-root block}{Root list}{Pair roots with single roots $2e_i$.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{D_m}{Pair block}{Root list}{Both signs of each pair, no single roots.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{x}{Arc radius}{Real number}{Half the angular width for $0<x<\pi$. In the Fourier sums the argument may be any real number.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{N(x)}{Count}{Random integer}{Number of folded angles strictly below $x$.}{}{def:blocks}
+\ReaderSymbol{sec:blocks}{\theta}{Integration angle}{Real variable}{Folded angle between zero and $\pi$, or the circle angle for the shifted arc.}{}{lem:basis}
+\ReaderSymbol{proof-lem:recover}{b}{Vanishing count}{Nonnegative integer}{Number of positive roots whose characters are identically one on the specified endpoint face.}{}{lem:recover}
+\ReaderSymbol{sec:gap}{r}{Half-size index}{Positive integer}{A block on $2r$ or $2r+1$ coordinates has half-size index $r$. The cosine frequency tested for the even block is $2r$.}{}{lem:recover}
+\ReaderSymbol{sec:gap}{k}{Selected count}{Nonnegative integer}{Index of the observed coefficient from zero through $n$.}{}{thm:one}
+\ReaderSymbol{sec:gap}{p}{Numerator}{Positive integer}{Less than $q$.}{}{thm:one}
+\ReaderSymbol{sec:gap}{q}{Denominator}{Prime}{Greater than $2n(n+1)+1$.}{}{thm:one}
+\ReaderSymbol{proof-thm:one}{u}{Generating variable}{Indeterminate}{Marks the arc count in the generating polynomial. In the prime-degree argument it is a fresh variable in the geometric sum and its translate.}{}{thm:one}
+\ReaderSymbol{proof-thm:one}{\nu}{Frequency}{Integer vector}{Exponent vector of a Laurent monomial in the density.}{}{thm:one}
+\ReaderSymbol{proof-thm:one}{c_\nu}{Coefficient}{Rational number}{Laurent coefficient at frequency $\nu$.}{}{thm:one}
+\ReaderSymbol{proof-thm:one}{s}{Support size}{Integer}{Number of nonzero coordinate frequencies.}{}{thm:one}
+\ReaderSymbol{proof-thm:one}{F_s(x)}{Integrated sum}{Trigonometric polynomial}{Sum of the weighted sine products for support size $s$, with argument $x$ when displayed.}{}{thm:one}
+\ReaderSymbol{proof-thm:one}{a}{Fraction}{Indeterminate}{Evaluated at $p/q$ in the rational root test.}{}{thm:one}
+\ReaderSymbol{proof-prop:bits}{t}{Partition parameter}{Positive real}{Set to $n^{-1/2}$ for the counting estimate.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{\delta}{Exclusion radius}{Positive real}{Distance required from each removed zero.}{}{prop:bits}
+\ReaderSymbol{sec:extremes}{n}{Number of angles}{Positive integer}{Sum of the block sizes in either partition.}{Sufficiently large in the testing bound.}{thm:extremes}
+\ReaderSymbol{sec:extremes}{C_m}{Symplectic block}{Root subsystem}{One block of type C on $m$ coordinates.}{$m\ge1$.}{def:blocks}
+\ReaderSymbol{sec:extremes}{\theta_i}{Folded angle}{Real random variable}{Angle of coordinate $i$ folded into $[0,\pi]$.}{}{thm:extremes}
+\ReaderSymbol{sec:extremes}{i}{Coordinate or slot}{Positive integer}{Indexes folded angles in a draw or terms of a parity list.}{Up to $n$ on a full draw, $m$ on a block and $m/2$ on a parity list.}{thm:extremes}
+\ReaderSymbol{sec:extremes}{X}{Distance to zero}{Real random variable}{Minimum folded angle in the draw or block in question.}{$0\le X\le\pi$.}{thm:extremes}
+\ReaderSymbol{sec:extremes}{Y}{Distance to pi}{Real random variable}{Difference between $\pi$ and the largest folded angle in the draw or block.}{$0\le Y\le\pi$.}{thm:extremes}
+\ReaderSymbol{sec:extremes}{c}{Testing constant}{Positive real}{Absolute constant in the total variation and draw bounds.}{Independent of $n$.}{thm:extremes}
+\ReaderSymbol{sec:extremes}{m}{Size of one block}{Positive integer}{Number of angles in one block of type C.}{Only the variable blocks must have even sizes.}{sec:extremes}
+\ReaderSymbol{sec:extremes}{x}{Radius at zero}{Scalar}{Distance measured from zero in radians.}{Real and nonnegative for probabilities, complex for analytic estimates.}{sec:extremes}
+\ReaderSymbol{sec:extremes}{y}{Radius at pi}{Scalar}{Distance measured from $\pi$ in radians.}{Real and nonnegative for probabilities, complex for analytic estimates.}{sec:extremes}
+\ReaderSymbol{sec:extremes}{G_m}{Block probability}{Function}{Joint survival probability $\Pr(X>x,Y>y)$ for one block of size $m$, extended locally by its determinant.}{$x+y<\pi$ for the real formula.}{sec:extremes}
+\ReaderSymbol{sec:extremes}{K_m}{Removed Gram matrix}{Matrix}{Gram integrals of the normalised sine basis on the two removed intervals with measure $\dd u/\pi$, extended by their entire power series.}{Order $m$.}{sec:extremes}
+\ReaderSymbol{sec:extremes}{a}{Row frequency}{Integer}{Sine frequency in the row slot of the Gram matrix.}{$1\le a\le m$.}{sec:extremes}
+\ReaderSymbol{sec:extremes}{b}{Column frequency}{Integer}{Sine frequency in the column slot of the Gram matrix.}{$1\le b\le m$.}{sec:extremes}
+\ReaderSymbol{sec:extremes}{u}{Integration variable}{Scalar}{Distance along the interval starting at its designated endpoint, integrated along a straight segment in the complex extension.}{}{sec:extremes}
+\ReaderSymbol{sec:extremes}{\dd u}{Integration differential}{Differential}{Ordinary length differential on the real segment and complex line differential on continuation.}{}{sec:extremes}
+\ReaderSymbol{sec:extremes}{\dd\theta_i}{Angle differential}{Differential}{Lebesgue differential in the folded angle, divided by $\pi$ for the reference measure.}{}{lem:even-gap}
+\ReaderSymbol{sec:extremes}{I_m}{Identity}{Matrix}{Identity of order $m$.}{}{lem:even-gap}
+\ReaderSymbol{sec:extremes}{h}{First degree}{Nonnegative integer}{Power of $x$ in a bivariate Taylor coefficient.}{}{lem:even-gap}
+\ReaderSymbol{sec:extremes}{k}{Second degree}{Nonnegative integer}{Power of $y$ in a bivariate Taylor coefficient.}{}{lem:even-gap}
+\ReaderSymbol{sec:extremes}{\rho}{Radius constant}{Positive real}{Fixed small constant such that $16e^4\rho^3/(3\pi)<1/4$.}{$\rho\le1$.}{lem:even-gap}
+\ReaderSymbol{sec:extremes}{M}{Size parameter}{Positive integer}{Half the maximum allowed block size in the analytic bound. In the construction it is $\lfloor\sqrt n/3\rfloor$.}{}{lem:even-gap}
+\ReaderSymbol{proof-lem:even-gap}{\ell}{Trace power}{Positive integer}{Number of factors in a cyclic trace term.}{}{lem:even-gap}
+\ReaderSymbol{sec:extremes}{j}{Degree index}{Nonnegative integer}{Power of a cutoff in a matrix entry or degree in one slot of a cyclic trace product.}{}{lem:even-gap}
+\ReaderSymbol{proof-thm:extremes}{d}{Matching order}{Nonnegative integer}{Guaranteed degree of power sum matching, $\lfloor\sqrt{M/\log M}/2\rfloor$.}{For sufficiently large $M$.}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{U}{First subset}{Finite set}{First choice of distinct even sizes from $2$ through $2M$ before padding.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{V}{Second subset}{Finite set}{Different choice of even sizes with the same power sums through degree $d$, including degree zero.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{G_U}{First product}{Function}{Joint survival probability for the padded partition from $U$, analytically extended near zero.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{G_V}{Second product}{Function}{Joint survival probability for the padded partition from $V$, analytically extended near zero.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{D}{Logarithm difference}{Analytic function}{$\log G_U-\log G_V$, both logarithms zero at the origin.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{R}{Outer radius}{Positive real}{Common analytic radius $\rho/M$ in each variable.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{x_0}{Square side}{Positive real}{Cutoff $M^{-9/8}$ for both nearest distances.}{$2x_0<R$ for large $M$.}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{c_1}{Tail constant}{Positive real}{Absolute constant in the Taylor remainder bound.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{c_2}{Outside constant}{Positive real}{Absolute constant in the bound for leaving the square.}{}{thm:extremes}
+\ReaderSymbol{proof-prop:bits}{h}{Difference}{Entire function}{Continuation of the difference of count probabilities.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{Q}{Clearing bound}{Integer}{Upper bound on the denominator after clearing the Fourier products.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{x_0}{Reference angle}{Real number}{Point in $[0,2\pi]$ witnessing a nonzero Fourier sum.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{\Delta F_s}{Difference of integrated sums}{Function}{Difference of the two support sums at size $s$.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{B}{Entry bound}{Positive number}{Bound on the evaluation matrix entries.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{w}{Interpolation witness}{Real number}{Translate of the reference angle at which the difference is large.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{R}{Scale}{Positive integer}{One more than the dimension.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{H}{Growth bound}{Real number}{Upper bound for the modulus on the outer disk.}{}{prop:bits}
+\ReaderSymbol{proof-prop:bits}{P}{Zero count}{Nonnegative integer}{Total removed zeros with multiplicity over all comparisons.}{}{prop:bits}
+
+\ReaderAlias{sec:gap}{e_i}{e_j}
+\ReaderSymbol{thm:one}{N}{Arc count}{Random integer}{Number of folded angles strictly below the specified radius.}{}{def:blocks}
+\ReaderAlias{proof-thm:one}{F_s(x)}{F_s}
+\ReaderAlias{sec:extremes}{C_m}{C_{2M},C_1}
+\ReaderAlias{sec:extremes}{G_m}{G_{2M}}
+\ReaderAlias{sec:extremes}{K_m}{K_{2M}}
+\ReaderSymbol{sec:gap}{z^\alpha}{Root monomial}{Unit complex number}{Product of the circle coordinates raised to the corresponding components of $\alpha$.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{A_1}{Free coordinate}{One-coordinate block}{There are no pair roots and the angle is uniform before folding.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{D_1}{Free pair block}{One-coordinate block}{With no pair of coordinates there are no roots, so this block has the same law as $A_1$.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{A_{m-1}}{Conventional type}{Root system type}{The usual rank label for the differences on $m$ coordinates. The block notation in this paper counts coordinates.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{BC_n}{Ambient type}{Root system type}{Nonreduced system of rank $n$ containing both the short and long single-coordinate roots and all pair roots.}{}{sec:which}
+\ReaderSymbol{sec:gap}{\pi}{Half turn}{Real constant}{Angle in radians from one endpoint of the folded interval to the other.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{e}{Exponential base}{Real constant}{Base of the natural logarithm.}{}{def:blocks}
+\ReaderSymbol{sec:gap}{\Pr}{Probability}{Measure}{Probability under the law of the draw in question.}{}{thm:one}
+\ReaderSymbol{sec:gap}{C_r}{Smaller odd replacement}{Root list}{Long-root block on $r$ coordinates in the decomposition of the odd unitary block.}{}{sec:gap}
+\ReaderSymbol{sec:gap}{D_{r+1}}{Larger odd replacement}{Root list}{Pair block on $r+1$ coordinates in the same decomposition.}{}{sec:gap}
+\ReaderSymbol{paper-start}{O}{Upper order bound}{Asymptotic notation}{Magnitude bounded by a constant times the displayed scale for all sufficiently large dimensions.}{}{prop:bits}
+\ReaderSymbol{paper-start}{\Omega}{Lower order bound}{Asymptotic notation}{Quantity bounded below by a positive constant times the displayed scale for all sufficiently large dimensions.}{}{thm:extremes}
+\ReaderUse{paper-start}{sec:gap}{n}
+\ReaderUse{paper-start}{sec:gap}{q}
+\ReaderUse{paper-start}{sec:gap}{p}
+\ReaderUse{paper-start}{sec:gap}{k}
+\ReaderUse{paper-start}{sec:gap}{\pi}
+\ReaderUse{sec:blocks}{sec:gap}{n}
+\ReaderUse{sec:blocks}{sec:gap}{m}
+\ReaderUse{sec:blocks}{sec:gap}{x}
+\ReaderUse{sec:blocks}{sec:gap}{N(x)}
+\ReaderUse{sec:blocks}{sec:gap}{A_m}
+\ReaderUse{sec:blocks}{sec:gap}{B_m}
+\ReaderUse{sec:blocks}{sec:gap}{C_m}
+\ReaderUse{sec:blocks}{sec:gap}{D_m}
+\ReaderUse{sec:blocks}{sec:gap}{r}
+\ReaderSymbol{sec:blocks}{C_r}{Symplectic replacement}{Root list}{Long-root block paired with $D_r$ for an even unitary block or with $D_{r+1}$ for an odd one.}{}{lem:recover}
+\ReaderUse{sec:blocks}{sec:gap}{D_{r+1}}
+\ReaderUse{sec:blocks}{sec:gap}{D_1}
+\ReaderUse{sec:blocks}{sec:gap}{\pi}
+\ReaderSymbol{sec:blocks}{j}{Basis frequency index}{Positive integer}{Runs from one to $m$ in the sine lists and to $m-1$ in the nonconstant cosine list.}{}{lem:basis}
+\ReaderSymbol{sec:blocks}{\theta_i}{Folded coordinate}{Real angle}{Folded angle of the indicated coordinate in the block, in $[0,\pi]$.}{}{lem:basis}
+\ReaderAlias{sec:blocks}{\theta_i}{\theta_j}
+\ReaderSymbol{proof-lem:recover}{j}{Hit position}{Positive integer}{Position in the ordered list of hits within one block, from one to $m$.}{}{lem:recover}
+\ReaderSymbol{proof-lem:recover}{B}{Short-root family}{Block type}{Blocks with pair roots and short single roots.}{}{lem:recover}
+\ReaderSymbol{proof-lem:recover}{C}{Long-root family}{Block type}{Blocks with pair roots and long single roots.}{}{lem:recover}
+\ReaderSymbol{proof-lem:recover}{D}{Pair family}{Block type}{Blocks with only the pair roots of both signs.}{}{lem:recover}
+\ReaderSymbol{proof-lem:recover}{C_{\lfloor m/2\rfloor}}{Temporary long-root block}{Root list}{Long-root part of the temporary split of a difference block, omitted for size zero.}{}{lem:recover}
+\ReaderSymbol{proof-lem:recover}{D_{\lceil m/2\rceil}}{Temporary pair block}{Root list}{Pair part of the temporary split of a difference block.}{}{lem:recover}
+\ReaderSymbol{proof-lem:recover}{D_r}{Equal-size pair block}{Root list}{Pair block accompanying the long-root block in the temporary split of an even difference block.}{}{lem:recover}
+\ReaderSymbol{proof-lem:recover}{A_{2r}}{Even difference block}{Root list}{Unitary block whose multiplicity is recovered from the cosine coefficient at frequency $2r$.}{}{lem:recover}
+\ReaderSymbol{sec:blocks}{A_{2r+1}}{Odd difference block}{Root list}{Unitary block of size $2r+1$ interchangeable after folding with independent blocks $C_r$ and $D_{r+1}$.}{}{lem:recover}
+\ReaderSymbol{sec:blocks}{\E}{Expectation}{Operator}{Mean under the coordinate law being considered.}{}{lem:recover}
+\ReaderSymbol{sec:blocks}{A_2}{Two-coordinate unitary block}{Root list}{The single difference root on two coordinates.}{}{ex:intensity}
+\ReaderSymbol{sec:blocks}{C_1}{One-coordinate symplectic block}{Root list}{One long root, giving folded intensity $2\sin^2\theta$ relative to the uniform measure.}{}{ex:intensity}
+\ReaderSymbol{ex:intensity}{\dd\theta}{Angle differential}{Differential}{Ordinary length element for the folded angle.}{}{ex:intensity}
+\ReaderSymbol{proof-lem:recover}{k}{Hit threshold}{Positive integer}{At least this many endpoint hits are required. Ranges from one through $n$.}{}{lem:recover}
+\ReaderUse{proof-thm:one}{sec:gap}{k}
+\ReaderUse{proof-thm:one}{sec:gap}{p}
+\ReaderUse{proof-thm:one}{sec:gap}{q}
+\ReaderUse{proof-thm:one}{sec:gap}{\alpha}
+\ReaderUse{proof-thm:one}{sec:gap}{e}
+\ReaderUse{proof-thm:one}{sec:gap}{N(x)}
+\ReaderSymbol{proof-thm:one}{\nu_j}{Coordinate frequency}{Integer}{Component of the Laurent exponent vector at coordinate $j$, with $1\le j\le n$.}{}{thm:one}
+\ReaderSymbol{proof-thm:one}{\mathbf1_{\{|\theta|<x\}}}{Arc indicator}{Function}{One when the principal argument $\theta$ has absolute value below $x$, zero otherwise.}{}{thm:one}
+\ReaderUse{sec:precision}{sec:gap}{n}
+\ReaderUse{sec:precision}{sec:gap}{k}
+\ReaderUse{sec:precision}{sec:gap}{x}
+\ReaderUse{sec:precision}{sec:gap}{N(x)}
+\ReaderUse{sec:precision}{sec:gap}{\pi}
+\ReaderUse{sec:precision}{sec:gap}{e}
+\ReaderUse{sec:precision}{paper-start}{O}
+\ReaderUse{proof-prop:bits}{proof-thm:one}{s}
+\ReaderUse{proof-prop:bits}{proof-thm:one}{u}
+\ReaderSymbol{proof-prop:bits}{j}{Period or part index}{Integer}{Labels translates by whole periods from zero through $n$. In the partition estimate it ranges over positive part sizes.}{}{prop:bits}
+\ReaderUse{sec:extremes}{sec:gap}{\pi}
+\ReaderUse{sec:extremes}{sec:gap}{\Pr}
+\ReaderUse{sec:extremes}{sec:gap}{e}
+\ReaderUse{proof-thm:extremes}{paper-start}{O}
+\ReaderUse{sec:extremes}{proof-lem:recover}{C}
+\ReaderSymbol{thm:extremes}{\theta_1}{First folded angle}{Real random variable}{Folded angle with index one in the draw, before taking extrema.}{}{thm:extremes}
+\ReaderSymbol{thm:extremes}{\theta_n}{Last folded angle}{Real random variable}{Folded angle with index $n$ in the draw, before taking extrema.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{o}{Vanishing error}{Asymptotic notation}{The term $o(1)$ tends to zero as the size parameter $M$ tends to infinity.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{\partial_x}{Derivative at the zero end}{Operator}{Differentiate with respect to the cutoff at zero while holding the other cutoff fixed.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{\partial_y}{Derivative at the pi end}{Operator}{Differentiate with respect to the cutoff at $\pi$ while holding the other cutoff fixed.}{}{thm:extremes}
+\ReaderUse{sec:end}{sec:extremes}{n}
+\ReaderUse{sec:end}{sec:extremes}{X}
+\ReaderUse{sec:end}{sec:extremes}{Y}
+\ReaderUse{sec:end}{sec:gap}{q}
+
+\ReaderSymbol{sec:blocks}{\sin}{Sine}{Function}{Sine with argument in radians, extended to complex arguments by its power series.}{}{lem:basis}
+\ReaderSymbol{sec:blocks}{\cos}{Cosine}{Function}{Cosine with argument in radians.}{}{lem:basis}
+\ReaderUse{sec:extremes}{sec:blocks}{\sin}
+\ReaderSymbol{proof-lem:recover}{\downarrow}{Right limit}{Limit direction}{The arc radius tends to zero through positive values.}{}{lem:recover}
+\ReaderSymbol{proof-thm:extremes}{\sup_{[0,x_0]^2}}{Supremum on the square}{Operator}{Least upper bound over real cutoffs $x$ and $y$ between zero and $x_0$.}{}{thm:extremes}
+\ReaderSymbol{lem:basis}{\mathrm d\theta}{Angle differential}{Differential}{Length element in the folded angle. Division by $\pi$ gives the uniform probability measure.}{}{lem:basis}
+\ReaderSymbol{sec:gap}{\mathrm i}{Imaginary unit}{Complex constant}{Square root of minus one in the circle parametrisation.}{}{def:blocks}
+\ReaderUse{proof-thm:one}{sec:gap}{\mathrm i}
+\ReaderUse{proof-prop:bits}{sec:gap}{\mathrm i}
+\ReaderSymbol{sec:gap}{z_i^{\alpha_i}}{Coordinate factor}{Unit complex number}{The $i$th circle coordinate raised to the $i$th component of the positive root $\alpha$.}{}{def:blocks}
+
+\ReaderUse{proof-lem:recover}{thm:one}{N}
+
+\ReaderSymbol{sec:precision}{\varepsilon}{Separation guarantee}{Positive real}{Lower bound for the gap between candidate probabilities at the true radius.}{}{sec:precision}
+\ReaderUse{sec:precision}{ex:intensity}{\dd\theta}
+\ReaderSymbol{proof-thm:extremes}{j}{Power or draw index}{Integer}{Runs from zero through $d$ in the equal power sums. It also indexes the Taylor tail above $d$. In the comparison of decision probabilities it labels successive draws starting at one.}{}{proof-thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{D_x}{First log derivative at zero end}{Function}{Derivative of the log survival difference $D$ with respect to $x$.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{D_y}{First log derivative at pi end}{Function}{Derivative of the log survival difference $D$ with respect to $y$.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{D_{xy}}{Mixed log derivative}{Function}{Derivative of $D$ once in each endpoint cutoff.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{G_{V,x}}{Zero-end derivative of the second product}{Function}{Derivative of the second survival product $G_V$ with respect to $x$.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{G_{V,y}}{Pi-end derivative of the second product}{Function}{Derivative of the second survival product $G_V$ with respect to $y$.}{}{thm:extremes}
+\ReaderSymbol{proof-thm:extremes}{G_{V,xy}}{Mixed product derivative}{Function}{Derivative of the second survival product $G_V$ once in each endpoint cutoff.}{}{thm:extremes}
+\ReaderSymbol{sec:gap}{A_3}{Unitary triple}{Three-coordinate block}{The three differences give the same folded law as $C_1+D_2$.}{}{sec:gap}
+\ReaderSymbol{sec:gap}{C_1}{Symplectic singleton}{One-coordinate block}{The long root gives one factor of the folded triple law.}{}{sec:gap}
+\ReaderSymbol{sec:gap}{D_2}{Orthogonal pair}{Two-coordinate block}{The two pair roots give the other independent factor of the folded triple law.}{}{sec:gap}
+\ReaderUse{sec:blocks}{sec:gap}{A_1}

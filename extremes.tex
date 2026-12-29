@@ -1,0 +1,219 @@
+\section{Sampling both extreme angles}\label{sec:extremes}\ReaderFocus{thm:extremes}
+
+An observer who sees the two nearest distances can test every endpoint
+gap on the same draw. Even this observer can require many independent draws.
+
+\begin{theorem}[Two nearest distances]\label{thm:extremes}\ReaderPlate{5}
+For every sufficiently large integer \(n\) there are two distinct partitions
+of \(n\) into blocks of type \(C\) with different averaged Weyl laws
+as in Definition~\ref{def:blocks}
+and the following property. Fold the angles of one draw from the averaged
+law into \([0,\pi]\), writing them as \(\theta_1,\ldots,\theta_n\), and observe
+\[
+ (X,Y)=\left(\min_{1\le i\le n}\theta_i,\ \pi-\max_{1\le i\le n}\theta_i\right).
+\]
+The laws of this pair have total variation distance at most
+\(\exp(-c n^{1/4}\sqrt{\log n})\) for an absolute \(c>0\).
+Here total variation distance is the supremum of the absolute probability
+difference over measurable events, and logarithms are natural.
+Even given the two candidates, any almost surely terminating test with error at most \(1/3\) under
+each needs, in expectation under each candidate, at least \(\exp(c n^{1/4}\sqrt{\log n})/3\) independent draws.
+This includes tests choosing endpoint gap queries adaptively, with access
+only to the two distances or functions of them on each draw.
+\uses{def:blocks}\end{theorem}\ReaderCites{borwein}
+
+The construction makes the two laws close in different ways on
+two regions. Near the origin we arrange that many Taylor coefficients
+of the two log probabilities agree. Away from the origin we add
+identical blocks that make both probabilities small.
+
+Matching power sums is useful in several statistical problems.
+Daskalakis and Papadimitriou \cite[Theorem~3]{daskalakis} bound
+total variation for sums of independent indicators with parameters
+at most one half. Fanizza, O'Donnell and Wadhwa \cite[\S5, (5.1)]{fanizza}
+use cancellations in a log ratio in spectrum estimation.
+Here the parameters we match are integer block sizes. The observation
+is continuous and two-dimensional, so we must control a mixed derivative.
+
+We first describe how the block size enters the logarithm of the joint
+survival probability. For a single \(C_m\) block, write
+\(G_m(x,y)=\Pr(X>x,Y>y)\) using its own \(m\) angles.
+For \(x,y\ge0\) with \(x+y<\pi\), put
+\[
+ K_m(x,y)_{ab}=\frac{2}{\pi}
+ \left(\int_0^x\sin(au)\sin(bu)\,\dd u
+ +(-1)^{a+b}\int_0^y\sin(au)\sin(bu)\,\dd u\right),
+ \quad 1\le a,b\le m .
+\]
+This is the finite rank setting of the count determinant in Soshnikov
+\cite[Theorem~2]{soshnikov}. For related formulas for extreme eigenvalues
+in Jacobi ensembles see Kumar \cite[(18)--(19), (154) and (157)]{kumar}.
+The sign comes from reflecting the second interval about \(\pi/2\).
+
+\begin{lemma}[Polynomial coefficients for even block sizes]\label{lem:even-gap}
+For every positive integer \(m\),
+\(G_m(x,y)=\det(I_m-K_m(x,y))\) for \(x,y\ge0,\ x+y<\pi\), where \(I_m\)
+is the identity matrix of order \(m\). For nonnegative integers \(h,k\)
+with \(h+k\ge1\), the coefficient of \(x^h y^k\) in the Taylor series of
+\(\log G_m\) at zero is a polynomial in \(m\) of degree at most \(h+k\)
+on the positive even integers. There is an absolute \(\rho>0\) such that
+for all integers \(M\ge1\) and \(1\le m\le2M\) this logarithm, chosen
+to vanish at the origin, extends analytically to a neighbourhood of the
+closed complex bidisc \(|x|,|y|\le\rho/M\) and has modulus at most one there.
+\uses{lem:basis}\end{lemma}\ReaderCites{soshnikov,kumar}
+\begin{proof}
+By Lemma~\ref{lem:basis}, integrate the squared determinant of the
+functions \(\sqrt2\sin(a\theta_i)\), \(1\le a,i\le m\), divided by
+\(m!\) on \([x,\pi-y]^m\) with measure \(\prod_{i=1}^m\dd\theta_i/\pi\).
+Expanding both determinants gives \(m!\) copies of the determinant of
+the restricted Gram matrix, one per permutation in the first determinant,
+by relabelling variables. Orthonormality gives the displayed formula.
+
+The entries extend to entire functions by straight segment integration.
+For \(0<\rho\le1\) and \(m\le2M\), the bound
+\(|\sin(au)|\le a|u|\exp(a|u|)\) on either segment gives
+\[
+ |K_m(x,y)_{ab}|\le \frac{16 e^4\rho^3}{3\pi M}
+ \qquad (|x|,|y|\le\rho/M).
+\]
+Choose \(\rho\) so this is strictly below \(1/(4M)\).
+The cyclic expansion then gives
+\(|\operatorname{tr}(K_m^\ell)|\le 2^{-\ell}\) for each integer \(\ell\ge1\).
+The row sums of absolute values are below \(1/2\), so all eigenvalues
+are inside that circle. Expanding the scalar logarithm on the eigenvalues gives
+\[
+ \log G_m(x,y)=-\sum_{\ell\ge1}\frac{\operatorname{tr}(K_m(x,y)^\ell)}{\ell}.
+\]
+The series converges locally uniformly even on a slightly larger bidisc,
+and its modulus on the stated one is at most \(\log 2\).
+
+In a single entry, a term of degree \(j\) comes from a sine product of
+degree \(j-1\) in \(u\). Its coefficient is homogeneous of degree \(j-1\)
+in \(a,b\), with the additional parity sign for a term in \(y\).
+Each entry starts at degree at least three. Thus for the coefficient of
+\(x^h y^k\) only \(3\ell\le h+k\) can contribute. In the cyclic trace sum
+each term before summation is a polynomial of degree \(h+k-\ell\)
+in the \(\ell\) indices, times a sign fixed by their parities.
+Split each index independently into even or odd values. When \(m\) is even
+these lists are \(2i\) and \(2i-1\), both with \(1\le i\le m/2\).
+Summing a monomial of degree \(j\) in one slot gives a polynomial of
+degree at most \(j+1\) in \(m\), by telescoping successive powers.
+There are no distinctness restrictions on the slots. Summation therefore
+raises the total degree by at most \(\ell\), as required.
+\end{proof}\uses{lem:basis}
+
+\begin{proof}[Proof of Theorem~\ref{thm:extremes}]
+Put \(M=\lfloor\sqrt n/3\rfloor\) and
+\(d=\lfloor\frac12\sqrt{M/\log M}\rfloor\).
+For sufficiently large \(M\), two different subsets \(U,V\) of
+\(\{2,4,\ldots,2M\}\) have equal sums of \(m^j\) for every \(0\le j\le d\),
+including equal cardinalities. We give the counting argument for
+this classical equal powers construction \cite[Theorem~2.7]{borwein}.
+Indeed the logarithm of the number of
+possible vectors is at most
+\[
+ \sum_{j=0}^d\log(1+M(2M)^j)
+ \le (d+1)\log(2M)+\tfrac12 d(d+1)\log(2M)
+ = (1/8+o(1))M < M\log 2 .
+\]
+Use one \(C_m\) for each member of the respective subset.
+Add \(M\) copies of \(C_{2M}\) to each partition, then fill the
+remaining coordinates with \(C_1\). The sizes before filling
+are equal by the first power sum and at most \(M(M+1)+2M^2\le n\).
+The common additions preserve the difference of the partitions, hence
+their laws differ by Lemma~\ref{lem:recover}.
+
+For either partition the joint survival probability is the product of
+the block probabilities. The blocks are independent before averaging,
+and signed permutations preserve both distances. Write \(G_U,G_V\)
+for the two products including the common blocks, and let
+\(D=\log G_U-\log G_V\) near zero. By Lemma~\ref{lem:even-gap}
+all coefficients of total degree at most \(d\) vanish in \(D\).
+On the bidisc of radius \(R=\rho/M\) we have \(|D|\le2M\), since the
+common logarithms cancel. Cauchy's coefficient bound gives
+\[
+ |[x^hy^k]D|\le 2M R^{-h-k}.
+\]
+Take \(x_0=M^{-9/8}\). The extra eighth makes \(Mx_0\) tend to
+zero while keeping \(M^4x_0^3=M^{5/8}\) larger in order than
+\(\sqrt{M\log M}\). The latter comparison will control the tails. On the complex bidisc of radius \(2x_0\), for
+all sufficiently large \(M\),
+\[
+ |D|\le 2M\sum_{j>d}(j+1)(2x_0/R)^j
+ \le 8M(d+2)(2x_0/R)^{d+1}
+ \le \exp(-c_1\sqrt{M\log M})
+\]
+for some absolute \(c_1>0\). Indeed \(2x_0/R=2M^{-1/8}/\rho\le1/2\)
+eventually, and its negative logarithm is \(\frac18\log M+O(1)\).
+
+To pass to densities, we need derivative control on the real square
+\([0,x_0]^2\). Cauchy's formula on circles of radius \(x_0\) about
+each point bounds \(D\), both first derivatives and its mixed derivative
+there by \(x_0^{-2}\exp(-c_1\sqrt{M\log M})\).
+The same argument for \(\log G_V\), bounded by \(n\) on the larger
+bidisc by Lemma~\ref{lem:even-gap}, gives the bound \(n x_0^{-2}\)
+for those derivatives. On the real square \(0<G_V\le1\).
+Write $x,y$ in subscripts for partial derivatives.
+Differentiating \(G_U-G_V=G_V(\exp D-1)\) gives
+\[
+\begin{aligned}
+ \partial_x\partial_y(G_U-G_V)
+ &=G_{V,xy}(\exp D-1)\\
+ &\quad +\exp D\big(G_{V,x}D_y+G_{V,y}D_x
+            +G_V(D_{xy}+D_xD_y)\big).
+\end{aligned}
+\]
+Every term contains either \(\exp D-1\) or a derivative of \(D\).
+Using \(|\exp D-1|\le e|D|\) for \(|D|\le1\), the product rule gives
+\[
+ \sup_{[0,x_0]^2}|\partial_x\partial_y(G_U-G_V)|
+ \le O(n^2 x_0^{-4})\exp(-c_1\sqrt{M\log M}).
+\]
+By taking rectangle differences, the mixed derivatives of the survival
+probabilities are the joint densities on this square. The edges have
+zero probability by absolute continuity of the angles.
+
+For a single common \(C_{2M}\) block, \(K_{2M}(x_0,0)\) is a
+positive semidefinite contraction by its Gram formula. Consequently
+\[
+ G_{2M}(x_0,0)\le \exp(-\operatorname{tr} K_{2M}(x_0,0)),\qquad
+ \operatorname{tr} K_{2M}(x_0,0)
+ \ge \frac{8x_0^3}{3\pi^3}\sum_{a=1}^{2M}a^2 .
+\]
+Here \(2Mx_0\le\pi/2\) eventually, so \(\sin(au)\ge2au/\pi\)
+throughout the integral. Reflection gives the same bound for the other
+endpoint. The \(M\) common copies thus put probability at most
+\(2\exp(-c_2 M^{5/8})\) outside the square under either law, for an
+absolute \(c_2>0\). Integrating the density difference inside and adding
+the two outside probabilities proves the asserted distance bound, since
+\(\sqrt{M\log M}\) has order \(n^{1/4}\sqrt{\log n}\).
+
+Finally consider the event that the test declares the first candidate.
+Compare its probabilities using the first $j$ draws
+from one candidate and subsequent draws from the other, versus only
+$j-1$ initial draws from the first. Condition on the common past,
+including independent randomization. The change is zero if already
+stopped, and otherwise at most the one-draw variation distance
+because the future rule is common. Sum over $j\ge1$. The hybrid
+probabilities converge to the first candidate's decision probability
+by almost sure termination. The resulting bound is the one-draw
+distance times the expected number of draws under the first candidate.
+The decision probabilities differ by at least $1/3$. Interchange
+the candidates for the other expectation.
+\end{proof}\proves{thm:extremes}\uses{def:blocks,lem:basis,lem:recover,lem:even-gap}
+
+\section{Two further questions}\label{sec:end}
+
+The empty arc probability at the prescribed radius is a single value
+of the survival function of $X$. Thus even the pair in
+Theorem~\ref{thm:extremes} has different probabilities there, although
+learning the difference from draws can take a very long time.
+How small can that difference be as a function of $n$ and $q$?
+Proposition~\ref{prop:bits} concerns a random radius and leaves this
+arithmetic question open.
+
+The pair $(X,Y)$ reveals whether an endpoint interval is empty.
+In general it cannot say how many angles lie in a nonempty interval.
+What sampling cost is possible if each draw reveals the count at a
+chosen interior cutoff? The argument above bounds the cost from below
+only for observations obtainable from the two extremes.

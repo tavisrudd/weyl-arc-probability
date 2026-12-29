@@ -1,0 +1,78 @@
+<main id="reader" class="arc-guide">
+<div class="trail"><a href="@paper">← One Arc Count Probability Determines a Classical Weyl Law</a><span>Proof explorer</span></div>
+<h1 id="guideTitle">Equal endpoint costs, different mean counts</h1>
+<div class="spread">
+<figure id="intensityFigure">
+<div class="legend"><span id="figtitle">Folded intensity</span><i id="kind">dθ/π</i></div>
+<div class="figure-body">
+<div id="model"></div>
+<div class="figure-controls">
+<label class="track" for="arcCut">Cutoff x</label>
+<input id="arcCut" type="range" min="0" max="510" value="170">
+<output id="arcValue" for="arcCut">π/3</output>
+</div>
+<div class="figure-controls" id="choices">
+<button type="button" data-cut="150">5π/17</button>
+<button type="button" data-cut="170">π/3</button>
+<button type="button" data-cut="255">π/2</button>
+<button type="button" data-cut="340">2π/3</button>
+</div>
+<table><thead><tr><th scope="col">Law</th><th scope="col">Intensity</th><th scope="col">Mean count</th></tr></thead>
+<tbody>
+<tr><th scope="row">A₂</th><td>2</td><td id="arcA"></td></tr>
+<tr><th scope="row">C₁ + D₁</th><td>2 − cos(2θ)</td><td id="arcC"></td></tr>
+</tbody></table>
+<p class="figure-result">Mean difference, A₂ minus (C₁ + D₁) = <output id="arcGap" aria-live="polite"></output></p>
+</div>
+<figcaption id="caption">The shaded areas give the expected counts (displayed to four decimal places) up to x, with angle measured in units of π.</figcaption>
+</figure>
+<figure id="coefficientFigure" hidden>
+<div class="legend"><span>One count probability</span><i>n = 2</i></div>
+<div class="figure-body">
+<div class="figure-controls" role="group" aria-label="Count">
+<span>k</span>
+<button type="button" data-count="0">0</button>
+<button type="button" data-count="1">1</button>
+<button type="button" data-count="2">2</button>
+</div>
+<div class="figure-controls" role="group" aria-label="Arc fraction">
+<span>x/π</span>
+<button type="button" data-ratio="5/17">5/17</button>
+<button type="button" data-ratio="1/2">1/2</button>
+</div>
+<p class="figure-result" id="coefficientTarget"></p>
+<table>
+<thead><tr><th scope="col">Term</th><th scope="col">Polynomial</th><th scope="col" id="coefficientHead"></th></tr></thead>
+<tbody>
+<tr><th scope="row">F₀(x)</th><td>B²</td><td id="weight0"></td></tr>
+<tr><th scope="row">F₁(x)/π</th><td>B(u − 1)</td><td id="weight1"></td></tr>
+<tr><th scope="row">F₂(x)/π²</th><td>(u − 1)²</td><td id="weight2"></td></tr>
+</tbody>
+</table>
+<p class="figure-result" id="coefficientResult" aria-live="polite" aria-atomic="true"></p>
+</div>
+<figcaption>Each row gives the exact multiplier of the first column in the selected probability. A zero removes that term from this entry.</figcaption>
+</figure>
+<div id="argument">
+<div class="legend"><span id="number"></span><a id="page"></a></div>
+<div id="text">
+<div id="intensityText">
+<h3>What the endpoints miss</h3>
+<a href="@route#sec:fourier">Test all three counts →</a>
+<p>A₂ and C₁ + D₁ have the same endpoint costs. Move the cutoff from 0 to π. The flat intensity starts above the curved one. Around π/2 the curved one gains enough area to catch up.</p>
+<p>The difference of the means is sin(2x)/(2π). At π/2 both means are 1. The two laws still differ.</p>
+<p>Try 5π/17. With n = 2, the prime denominator 17 exceeds 13. The theorem uses one exact count probability. The shaded areas show means.</p>
+<a href="@route#thm:one">Any one entry →</a>
+</div>
+<div id="coefficientText" hidden>
+<h3>Which coefficients vanish?</h3>
+<a href="@route#ex:intensity">Compare the two mean counts →</a>
+<p>Write B = 1 − a + au, where a = x/π. Pick a count k and read off the coefficient of uᵏ in each product.</p>
+<p>Try k = 1 at the half circle. In B(u − 1), the two contributions to u are 1 − a and −a. They cancel at a = 1/2. This cancellation alone says nothing about the value of F₁(x).</p>
+<p>Switch to 5/17. The prime 17 exceeds 13, the bound for n = 2. All three multipliers survive for every k. The proof then uses the distinct powers of 1/π to separate the terms.</p>
+<a href="@route#thm:one">Any one entry →</a>
+</div>
+</div>
+<div class="more"><a id="seeLean" hidden></a><a id="plate" hidden></a></div>
+</div>
+</div>

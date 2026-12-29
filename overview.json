@@ -1,0 +1,6 @@
+{
+  "context": "Suppose you know the exact probability that a fixed arc centred at 1 is empty. Would you learn more by asking for the probability of every possible count? For independent classical Weyl blocks of known total size, one answer at a suitable radius identifies the law of all the unordered folded angles. The classical ambiguity in the blocks remains. A unitary block of odd size at least three can give exactly the same folded law as two independent blocks.",
+  "results": [["thm:one","Any prescribed count, with its probability known exactly."],["thm:extremes","A lower bound for repeated observations of the two extremes."]],
+  "figure": {"title":"Equal endpoint costs, different mean counts","text":"Move the cutoff to integrate the two intensities. At the midpoint the means agree."},
+  "matters": ["The probability of an empty arc can distinguish laws that are very hard to tell apart from independent draws of the two extreme angles."]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "One Arc Count Probability Determines a Classical Weyl Law",
+  "description": "For independent classical Weyl blocks with a known total number of coordinates, one exact arc count probability at a prescribed rational multiple of π with sufficiently large prime denominator identifies the unordered folded law. We give a finite precision estimate at random radii and a lower bound for sampling both extreme angles.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis",
+      "orcid": "0009-0003-6405-3275",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "random matrices",
+    "Weyl integration",
+    "classical compact groups",
+    "eigenvalue counts",
+    "gap probabilities",
+    "statistical identification"
+  ],
+  "notes": "Correspondence: tavis@damnsimple.com"
+}

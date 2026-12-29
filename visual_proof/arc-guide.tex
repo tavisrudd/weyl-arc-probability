@@ -1,0 +1,320 @@
+\pdftrailerid{}
+\documentclass[10pt]{article}
+\usepackage[a4paper,landscape,left=15mm,right=15mm,top=14mm,bottom=15mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,stix2,plex-mono,microtype,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Recovering a law from one arc probability},
+ pdflang={en},pdfauthor={Tavis Rudd},pdfsubject={A visual guide to One Arc Count Probability Determines a Classical Weyl Law}}
+\definecolor{ink}{HTML}{282820}
+\definecolor{blue}{HTML}{254C87}
+\definecolor{red}{HTML}{AD3D28}
+\definecolor{gold}{HTML}{94712B}
+\definecolor{secondary}{HTML}{514F45}
+\definecolor{quiet}{HTML}{F0F0EF}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sizeat}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\mono}[1]{{\color{blue}\ttfamily\sizeat{9}{11}#1}}
+\newcommand{\captionline}[1]{\par{\color{secondary}\sizeat{9.5}{11.5}#1\par}}
+\newcommand{\argumentlabel}[1]{{\color{secondary}\itshape\sizeat{9.5}{11.5}#1}}
+\newsavebox{\panelheading}
+\newcommand{\sub}[2]{%
+ \sbox{\panelheading}{{\sizeat{16}{18}#1}\hspace{6pt}\argumentlabel{#2}}%
+ \ifdim\wd\panelheading>\linewidth
+   \PackageError{visual-proof}{Panel heading and argument label exceed the column}{Shorten the panel heading.}%
+ \fi
+ \noindent\makebox[\linewidth][s]{{\sizeat{16}{18}#1}\hspace{6pt}\hfill\argumentlabel{#2}}%
+ \par\vspace{6pt}}
+\newcommand{\hr}{\par{\color{quiet}\hrule height .8pt}\par}
+\newcommand{\repo}{\href{https://github.com/tavisrudd/weyl-arc-probability}{\mono{github.com/tavisrudd/weyl-arc-probability}}}
+\newcommand{\plate}[4]{\newpage\def\pageno{#1}%
+ \mono{VISUAL GUIDE / 0#1 / #2}\par\vspace{8pt}
+ {\sizeat{22}{25}#3\par}\vspace{4pt}
+ {\sizeat{12}{14}#4\par}\vspace{11pt}\hr\vspace{13pt}}
+\newcommand{\takeaway}[1]{\par\vfill\hr\vspace{10pt}
+ {\centering\sizeat{13}{16}\bfseries #1\par}
+ \vspace{15pt}\repo\hfill\mono{\pageno/5}}
+\newenvironment{panel}{\begin{minipage}[t]{.483\linewidth}\sizeat{10.5}{12.6}\raggedright}{\end{minipage}}
+\newenvironment{fig}{\par\vspace{8pt}\centering\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,line cap=round,line join=round,every node/.style={font=\sizeat{10.5}{12.6}}]
+ \path[use as bounding box] (0,0) rectangle (12,5.4);}
+ {\end{tikzpicture}\par\vspace{7pt}\raggedright}
+\tikzset{axis/.style={secondary,thin,->},solidline/.style={blue,line width=1.2pt},
+ other/.style={gold,densely dashed,line width=1.1pt},highlight/.style={red,line width=1.3pt}}
+\begin{document}\color{ink}\sizeat{10.5}{12.6}
+
+\mono{VISUAL GUIDE / EIGENANGLE COUNTS}\par\vfill
+\begin{minipage}{.466\linewidth}
+{\sizeat{36}{40}Recovering a law from\\one arc probability\par}
+\vspace{16pt}
+{\sizeat{15}{19}A visual guide to what one exact number\\can tell us about a random set of angles\par}
+\vspace{32pt}
+{\sizeat{13}{16}One Arc Count Probability Determines\\a Classical Weyl Law\par}
+\vspace{11pt}\mono{Tavis Rudd / December 2026}
+\end{minipage}\hfill
+\begin{minipage}{.50\linewidth}
+\centering
+\begin{tikzpicture}[line cap=round]
+\def\a{52.94117647}
+\fill[red!7] (0,0)--(-\a:3.55) arc (-\a:\a:3.55)--cycle;
+\draw[secondary,dashed] (-\a:3.55)--(0,0)--(\a:3.55);
+\draw[secondary] (0,0)--(3.55,0) node[right=6pt] {$1$};
+\draw[solidline] (0,0) circle(3.55);
+\draw[highlight,line width=3pt] (-\a:3.55) arc (-\a:\a:3.55);
+\draw[->,red] (1.4,0) arc(0:\a:1.4);
+\node at (27:2.2) {$5\pi/17$};
+\foreach \t in {-30,128} \draw[secondary] (0,0)--(\t:3.55);
+\fill[red] (-30:3.55) circle(4pt) node[right=6pt] {inside};
+\draw[blue,fill=white,line width=1.4pt] (128:3.55) circle(4pt) node[left=6pt] {outside};
+\end{tikzpicture}\par\vspace{14pt}
+\captionline{One of the two angles lies in the red arc. Suppose we know exactly how often this happens. Can we recover the joint law of the two distances from $1$, measured along the circle?}
+\end{minipage}
+\vfill\hr\vspace{10pt}\repo\hfill\mono{A visual guide in five plates}
+
+\plate{1}{THE OBSERVATION}{One entry of the count distribution identifies the folded law}
+{Fold the lower semicircle up. The marked arc becomes the interval from $0$ to $x$. Forget their order and count the points before the cut.}
+\begin{panel}
+\sub{Three possible counts}{exact example}
+With two angles, take $x=5\pi/17$. Each row shows one possible draw.
+The vertical line stays fixed as the two points move.
+\begin{fig}
+\fill[red!6] (1,.65) rectangle ({1+9*5/17},4.76);
+\draw[red,dashed] ({1+9*5/17},.48)--++(0,4.28) node[above] {$x$};
+\foreach \y/\k/\a/\b in {4.1/0/5/9,2.7/1/2.5/7.4,1.3/2/1.6/3.1}{
+\draw[secondary] (1,\y)--(10,\y);
+\node[right] at (10.25,\y) {$N=\k$};
+\foreach \t in {\a,\b}{
+\ifdim\t pt<3.647pt \fill[red] (\t,\y) circle(3.2pt);
+\else\draw[blue,fill=white,thick] (\t,\y) circle(3.2pt);\fi}}
+\node[below] at (1,.65) {$0$};\node[below] at (10,.65) {$\pi$};
+\end{fig}
+\captionline{The middle row is the cover after folding. A filled dot counts once. The open dot lies outside the interval.}
+\medskip
+
+For two independent uniform angles the chance of the middle row is
+\[
+ 2\cdot\frac5{17}\cdot\frac{12}{17}=\frac{120}{289}.
+\]
+The factor two allows either angle to land inside.
+\end{panel}\hfill
+\begin{panel}
+\sub{Choose one column}{from the paper}
+Theorem 1.2 allows independent classical Weyl blocks of types $A,B,C,D$ as defined in the paper. A unitary block $A_m$ has $m$ angles. Angles within a block can be dependent.
+\begin{fig}
+\fill[red!7] (6.25,.95) rectangle (8.6,4.93);
+\foreach \x/\k/\num in {5/0/144,7.425/1/120,9.85/2/25}{
+\node at (\x,4.5) {$k=\k$};
+\node at (\x,3.1) {$\dfrac{\num}{289}$};
+\node at (\x,1.6) {$P_{\k}$};}
+\draw[secondary] (.4,3.95)--(11.6,3.95);
+\node[anchor=west] at (.4,3.1) {two free angles};
+\node[anchor=west] at (.4,1.6) {one $A_2$ block};
+\draw[highlight] (6.7,2.32)--(8.15,2.32);
+\node[red] at (7.425,.48) {$P_1\ne120/289$};
+\end{fig}
+\captionline{Each row lists probabilities. The free law and $A_2$ differ since the latter has density proportional to $|z_1-z_2|^2$ before folding, with $z_j=e^{i\theta_j}$. Even after folding it suppresses pairs near zero.}
+\medskip
+
+Know the total number $n$ of angles. Fix any $k=0,\ldots,n$ and set $x=p\pi/q$ with integers $0<p<q$ and prime $q>2n(n+1)+1$. Here $17>13$. Distinct folded laws must differ in the chosen column.
+\end{panel}
+\takeaway{The input is the exact probability of a count. A single draw gives just the count.}
+
+\plate{2}{FOURIER TERMS}{One column retains every power of $1/\pi$}
+{Group the Fourier modes of the density by the number $s$ of coordinates with nonzero frequency. Read down the shaded column.}
+\begin{panel}
+\sub{Each row contributes a multiplier}{exact example}
+Put $a=x/\pi$. A zero frequency contributes $1-a+au$ to the count generating function. A nonzero frequency $h$ contributes $(u-1)\sin(hx)/(h\pi)$.
+\begin{fig}
+\fill[red!7] (7.38,.44) rectangle (9.57,5.16);
+\foreach \j/\x in {0/6.2,1/8.475,2/10.75}\node at (\x,4.78) {$k=\j$};
+\draw[secondary] (.25,4.3)--(11.84,4.3);
+\foreach \y/\s/\pol/\a/\b/\c in {3.68/0/{(1-a+au)^2}/{144/289}/{120/289}/{25/289},2.47/1/{(1-a+au)(u-1)}/{-12/17}/{7/17}/{5/17},1.26/2/{(u-1)^2}/1/{-2}/1}{
+\node[anchor=west] at (.1,\y) {$s=\s$};
+\node at (3.42,\y) {$\pol$};
+\node at (6.2,\y) {$\a$};\node[red] at (8.475,\y) {$\b$};\node at (10.75,\y) {$\c$};}
+\end{fig}
+\captionline{Coefficients of $u^k$ at $a=5/17$. In the middle row the selected coefficient is $1-2a$. At a half-circle it vanishes. A nonzero multiplier still allows $F_s(x)=0$.}
+\medskip
+
+Collect the sine factors $\sin(hx)/h$ with their rational Fourier coefficients into $F_s(x)$, with $F_0=1$. For $k=1$ we get
+\[
+ \Pr(N(x)=1)=\frac{120}{289}+\frac7{17}\frac{F_1(x)}{\pi}
+ -2\frac{F_2(x)}{\pi^2}.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{One value forces the whole function}{local argument}
+At $p\pi/q$ the sine factors are algebraic. If two laws give the same entry, transcendence of $\pi$ forces equality term by term. A nonzero multiplier therefore gives equality of $F_s$ at that angle.
+\begin{fig}
+\foreach \i in {0,...,16}{
+\draw[secondary] ({1+.62*\i},1.25)--++(0,-.12);}
+\foreach \i in {0,4,8,12,16}\node[below] at ({1+.62*\i},1.05) {$\i$};
+\draw[secondary] (1,1.25)--(10.92,1.25);
+\draw[solidline,line width=2pt] (1,3.8)--(8.44,3.8);
+\draw[highlight,line width=2pt] (1,2.2)--(10.92,2.2);
+\draw[blue,dashed] (8.44,3.8)--(8.44,1.25);
+\draw[red,dashed] (10.92,2.2)--(10.92,1.25);
+\node[anchor=west,blue] at (.94,4.35) {degree of the difference after clearing powers $\le12$};
+\node[anchor=west,red] at (.94,2.75) {degree of the root of unity $=16$};
+\end{fig}
+\captionline{For $n=2$, $q=17$, the degree bound falls four short. The only possible difference is the zero polynomial.}
+\medskip
+
+The multiplier $[u^k](1-a+au)^{n-s}(u-1)^s$ has leading coefficient $(-1)^{n-k}\binom nk$ in $a$. Since $q>n$, the rational root test excludes $p/q$. Section 2 turns each difference into a rational polynomial in $e^{ix}$ of degree at most $2n(n+1)$. The root of unity has degree $q-1$, strictly larger.
+\end{panel}
+\takeaway{All the $F_s$ agree identically. Reassemble the rows to get every count probability at every radius.}
+
+\plate{3}{ENDPOINT POWERS}{The cheapest hits reveal how many blocks reach each size}
+{Shrink an interval against each end of $[0,\pi]$. The two counts are $N(x)$ and $n-N(\pi-x)$, up to events of probability zero.}
+\begin{panel}
+\sub{Merge the costs of $B_2+C_1+D_1$}{exact example}
+For $k$ or more hits, write $e_k$ for the leading power of $x$ in the probability. Lemma 2.2 gives $e_k=k+2b_k$, where $b_k$ is the sum of the $k$ cheapest costs. Each cost counts extra vanishing root factors.
+\begin{fig}
+\foreach \x/\side in {3/0,8.8/\pi}{
+\node at (\x,5) {near $\side$};
+\foreach \j in {0,1,2,3}{
+\node at ({\x-1.8+1.2*\j},.45) {$\the\numexpr\j+1$};}}
+\foreach \y/\label in {4.05/B_2,3.17/C_1,2.29/D_1,1.24/{\rm cost},.45/k}
+\node[anchor=east] at (.74,\y) {$\label$};
+\foreach \x/\y/\u/\v/\c in {2.4/4.05/1/1/blue,4.8/4.05/3/3/blue,3.6/3.17/1/1/red,1.2/2.29/0/0/gold,7/4.05/0/0/blue,10.6/4.05/2/2/blue,9.4/3.17/1/1/red,8.2/2.29/0/0/gold}{
+\node[\c] at (\x,\y) {$\u$};
+\draw[->,\c,densely dotted] (\x,\y-.31)--(\x,1.56);
+\node at (\x,1.24) {$\v$};}
+\end{fig}
+\captionline{Read the four costs from left to right at each end. Ties can be taken in either order. Each block supplies its cheapest hits first.}
+\medskip
+
+Near zero the first three costs sum to $2$, so $e_3=3+2(2)=7$. Near $\pi$ they sum to $1$, so $e_3=5$. To reverse the calculation use $e_0=0$ and read the successive costs as $(e_k-e_{k-1}-1)/2$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Read off three block counts}{local argument}
+At hit $j$, the costs at $(0,\pi)$ are $(2j-1,2j-2)$ for $B$, $(2j-1,2j-1)$ for $C$ and $(2j-2,2j-2)$ for $D$. The costs of $A_m$ at either end run from $0$ to $m-1$. Interleave the even and odd costs to split $A_m$ into $C_{\lfloor m/2\rfloor}+D_{\lceil m/2\rceil}$, dropping empty blocks.
+\begin{fig}
+\foreach \x/\side/\aa/\bb/\cc/\dd in {4.65/0/1/2/0/1,8.35/\pi/2/1/1/0}{
+\node at (\x,4.97) {near $\side$};
+\foreach \j/\num in {0/\aa,1/\bb,2/\cc,3/\dd}{
+\draw[secondary!45] (\x-1.45,{4.25-.89*\j})--++(2.9,0);
+\ifnum\num>0
+\foreach \i in {1,...,\num}\fill[blue] ({\x-1.33+.76*\i},{4.25-.89*\j}) circle(3pt);
+\fi}}
+\foreach \j in {0,1,2,3}\node at (1.8,{4.25-.89*\j}) {cost $\j$};
+\draw[highlight] (3.47,3.05) rectangle (5.29,3.67);
+\draw[highlight] (7.17,3.05) rectangle (8.99,3.67);
+\node[red] at (6,.57) {cost 1 occurs twice on the left and once on the right};
+\end{fig}
+\captionline{Each dot is one occurrence. At cost 1 the right side counts $C$ blocks. The left counts $B$ and $C$ together. At cost 0 the left counts $D$ blocks.}
+\medskip
+
+Repeat at costs $2j-1$ and $2j-2$ to count blocks of size at least $j$. Only the $B$ block reaches size two. None reaches three. Subtract successive totals to recover $B_2+C_1+D_1$.
+\end{panel}
+\takeaway{The costs recover the temporary partition. They cannot tell which $C$ and $D$ blocks came from an $A$ block.}
+
+\plate{4}{THE MEAN COUNT}{The slope of the mean reveals the even unitary blocks}
+{The two lists for $A_2$ and $C_1+D_1$ are identical. Compare the expected number of hits as the cutoff moves.}
+\begin{panel}
+\sub{Integrate the difference}{exact example}
+Intensity is the density of the expected count against $d\theta/\pi$. Lemma 2.1 gives $2$ for $A_2$ and $2-\cos(2\theta)$ for $C_1+D_1$.
+\begin{fig}
+\begin{scope}[shift={(1,.77)},x=3.1cm,y=1.23cm]
+\fill[blue!13] (0,2)--(0,1)--plot[domain=0:pi/4,samples=60] (\x,{2-cos(2*deg(\x))})--cycle;
+\fill[red!12] (pi/4,2)--plot[domain=pi/4:pi/2,samples=60] (\x,{2-cos(2*deg(\x))})--(pi/2,2)--cycle;
+\draw[axis] (0,0)--(3.38,0) node[right] {$\theta$};
+\draw[axis] (0,0)--(0,3.55);
+\foreach \j in {1,2,3}\node[left] at (0,\j) {$\j$};
+\foreach \x/\l in {0/0,.785398/{\pi/4},1.570796/{\pi/2},3.141593/\pi}\node[below] at (\x,0) {$\l$};
+\draw[secondary,dotted] (pi/2,0)--(pi/2,3);
+\draw[solidline,dashed] (0,2)--(pi,2) node[above left] {$A_2$};
+\draw[highlight] plot[domain=0:pi,samples=120] (\x,{2-cos(2*deg(\x))});
+\node[red] at (2.11,3.34) {$C_1+D_1$};
+\node at (.26,1.61) {$+$};\node at (1.31,2.39) {$-$};
+\end{scope}
+\end{fig}
+\captionline{From zero to $\pi/4$ the dashed line is higher. From $\pi/4$ to $\pi/2$ the solid curve wins back exactly the same area.}
+\medskip
+
+Subtract the second mean from the first. The signed area gives
+\[
+ \int_0^x\cos(2\theta)\,\frac{d\theta}{\pi}=\frac{\sin(2x)}{2\pi}.
+\]
+The means coincide at $\pi/2$ but differ at $5\pi/17$.
+\end{panel}\hfill
+\begin{panel}
+\sub{Undo the even replacements}{local argument}
+Every mean is known from the count probabilities. Differentiate and multiply by $\pi$ to get the intensity. Compare it with the intensity computed from the temporary partition.
+\begin{fig}
+\foreach \i in {1,2,3,4}\node at ({4.65+1.7*\i},4.84) {$\cos(\the\numexpr2*\i\theta)$};
+\foreach \y/\label/\j in {3.83/{A_2-(C_1+D_1)}/1,2.95/{A_4-(C_2+D_2)}/2,2.07/{A_6-(C_3+D_3)}/3,1.19/{A_5-(C_2+D_3)}/0}{
+\node[anchor=west] at (.5,\y) {$\label$};
+\foreach \i in {1,2,3,4}{
+\ifnum\i=\j \fill[blue!10] ({4.65+1.7*\i},\y) circle(.4);
+\node[blue] at ({4.65+1.7*\i},\y) {$+1$};
+\else\node[secondary] at ({4.65+1.7*\i},\y) {$0$};\fi}}
+\draw[secondary] (.5,4.36)--(11.96,4.36);
+\end{fig}
+\captionline{Each row subtracts intensities. The even replacements each leave a single cosine. The odd replacement leaves none.}
+\medskip
+
+By Lemma 2.2 the coefficient of $\cos(2r\theta)$ counts original $A_{2r}$ blocks. Restore that many copies. For $r\ge1$ the classical identity of Yu gives the same folded law for $A_{2r+1}$ and $C_r+D_{r+1}$. Also $A_1=D_1$.
+\end{panel}
+\takeaway{Every ambiguity left by the reconstruction preserves the entire folded law.}
+
+\plate{5}{SAMPLING}{Two laws can be hard to distinguish even from both extremes}
+{On each draw keep the two distances to the ends. These allow every endpoint gap test on that draw.}
+\begin{panel}
+\sub{What one draw reveals}{from the paper}
+Let $X$ be the smallest folded angle and $Y$ the distance of the largest from $\pi$. For example, the event $X>x$ means the first interval of width $x$ is empty.
+\begin{fig}
+\draw[secondary] (.6,2.85)--(11.4,2.85);
+\foreach \x in {2.35,4.3,5,7.1,8.6,10.3}\fill[blue] (\x,2.85) circle(2.8pt);
+\foreach \x/\t in {.6/0,11.4/\pi}{
+\draw[secondary] (\x,2.6)--(\x,3.1) node[above] {$\t$};}
+\draw[highlight,<->] (.6,2.19)--(2.35,2.19) node[midway,below] {$X$};
+\draw[highlight,<->] (10.3,2.19)--(11.4,2.19) node[midway,below] {$Y$};
+\draw[secondary,dashed] (2.35,2.72)--(2.35,2) (10.3,2.72)--(10.3,2);
+\draw[secondary,thin] (4.3,3.2)--(4.3,3.52)--(8.6,3.52)--(8.6,3.2);
+\node at (6.45,4.01) {unobserved angles};
+\end{fig}
+\captionline{\argumentlabel{illustration} Six angles show what we retain. The bound below is for large $n$.}
+\medskip
+
+For every sufficiently large $n$, Theorem 4.1 constructs two different folded laws made of $C$ blocks. Matching power sums of block sizes controls the expansion near zero. Shared large blocks control the tails. The total variation distance between the two laws of $(X,Y)$ is at most
+\[
+ \delta=\exp\bigl(-c\,n^{1/4}\sqrt{\log n}\bigr),\qquad c>0.
+\]
+\end{panel}\hfill
+\begin{panel}
+\sub{Wait for the first disagreement}{local argument}
+Couple the two experiments independently from draw to draw. By matching the common part of their densities, each pair of observations differs with probability at most $\delta$. Use the same random choices for both runs.
+\begin{fig}
+\foreach \i in {1,...,6}{
+\pgfmathsetmacro{\xx}{1.45+1.52*\i}
+\node at (\xx,4.8) {$\i$};
+\ifnum\i<5
+\draw[blue] (\xx,3.77)--(\xx,2.35);
+\foreach \y in {3.77,2.35}\fill[blue] (\xx,\y) circle(2.6pt);
+\else
+\ifnum\i=5
+\fill[red] (\xx,3.77) circle(3pt);
+\draw[highlight] (\xx-.105,2.245) rectangle ++(.21,.21);
+\node[red] at (\xx,3.06) {$\ne$};
+\else \foreach \y in {3.77,2.35}\node at (\xx,\y) {$\cdots$};\fi\fi}
+\foreach \y/\l in {4.8/draw,3.77/law 1,2.35/law 2}\node[anchor=west] at (.22,\y) {\l};
+\draw[secondary] (2.97,1.93)--(2.97,1.68)--(7.53,1.68)--(7.53,1.93);
+\node at (5.25,1.22) {identical data};
+\node[red] at (9.06,1.22) {first mismatch};
+\end{fig}
+\captionline{\argumentlabel{illustration} A mismatch at draw five. Stopping earlier would force the same decision on both rows.}
+\medskip
+
+Error at most $1/3$ under each law forces decisions to differ with probability at least $1/3$. Reaching draw $j$ depends only on the past. For either almost surely finite stopping time $T$,
+\[
+ \frac13\le\sum_{j\ge1}\Pr(T\ge j)\,\delta=\delta\,\mathbb E T.
+\]
+\end{panel}
+\par\medskip\noindent{\sizeat{10.5}{12.6}\argumentlabel{from the paper}\quad With $x$ uniform on $[1,2]$, Proposition 3.1 gives probability at least $0.99$ that $O(n^{7/2})$ fractional bits of $x$ and the count probability suffice simultaneously for all counts and pairs of laws at fixed $n$. The estimate assumes those digits are supplied.\par}
+\takeaway{One exact gap probability suffices on plate 1. At error $\le1/3$, each candidate here requires at least $1/(3\delta)$ draws in expectation.}
+\end{document}

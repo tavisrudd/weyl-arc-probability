@@ -1,0 +1,358 @@
+\section{What one probability tells us}\label{sec:gap}\ReaderFocus{thm:one}
+
+Suppose we know the exact probability that an arc centred at $1$
+contains precisely $k$ eigenangles. Can we tell which ensemble produced
+that number? For $k=0$ we are given a gap probability. We could just
+as well ask for one angle, or half the angles when their number is even.
+We consider independent classical blocks and take the total number
+of angles as known.
+
+\begin{definition}[Coordinate laws]\label{def:blocks}\ReaderPlate{1}
+Partition $n\ge1$ coordinates into independent blocks of sizes $m$.
+On the unit circle write $z_i=e^{\mathrm i\theta_i}$. A block has
+density proportional to $\prod_\alpha|1-z^\alpha|^2$ against
+probability Haar measure on the product of circles.
+Here $z^\alpha=\prod_i z_i^{\alpha_i}$ and $e_i$ denotes the
+$i$th coordinate vector. The positive roots for $A_m$ are
+$e_i-e_j$ for $i<j$. For $D_m$ take both $e_i\pm e_j$, and
+for $B_m,C_m$ add to these the $e_i,2e_i$ respectively.
+Block order is immaterial. Here $A_m$ has type $A_{m-1}$ and $A_1=D_1$ is a free coordinate.
+Average over permutations and independent inversions.
+Equivalently observe the unordered folded angles in $[0,\pi]$.
+Let $N(x)$ count angles below $x$, with $0<x<\pi$.
+\end{definition}
+
+\begin{theorem}[Any one entry]\label{thm:one}
+Fix $n\ge1$, a prime $q>2n(n+1)+1$ and an integer $0<p<q$.
+Within Definition~\ref{def:blocks}, for any prescribed $0\le k\le n$
+the single exact probability
+$\Pr\{N(p\pi/q)=k\}$ determines the averaged law.
+\uses{def:blocks}\end{theorem}\ReaderPlate{4}\ReaderInteractive{intensity}\ReaderCites{lindemann}
+
+The data are one real number and the known parameters $n,p,q,k$.
+Testing the event on one draw gives only a yes or no answer.
+The difference becomes substantial in Theorem~\ref{thm:extremes}.
+
+\subsection{Which laws can be distinguished?}\label{sec:which}
+
+The blocks $A_m,B_m,C_m,D_m$ come respectively from the unitary,
+odd special orthogonal, compact symplectic and even special orthogonal
+groups. For conjugate pairs we keep one angle, omitting the forced
+eigenvalue $1$ in odd orthogonal dimension. For the unitary group
+we fold all $m$ angles. Meckes and Meckes
+\cite[Propositions~1 and~2]{meckes} give the projection kernels and
+the description of a count in terms of independent Bernoulli variables.
+These solve a forward problem. Here the blocks themselves are unknown.
+
+Even complete knowledge of the folded law leaves an ambiguity.
+A unitary block of odd size $2r+1$ gives the same law as independent
+blocks $C_r$ and $D_{r+1}$ taken together. For instance $A_3$ and $C_1+D_2$ agree in folded law.
+See Baik and Rains
+\cite[Corollary~2.4, (2.21)]{baikrains} for the product formula and
+Rains \cite[Theorem~1.7]{rains} for the distributional identity.
+Yu's classification \cite[Theorem~8.13]{yu} describes equality after
+averaging over signed permutations in type $BC_n$. In our language,
+the averaged Weyl density is the averaged character in that classification.
+Indeed the constant term normalizes the squared Weyl denominator,
+and inversion of a coordinate changes the sign of its exponent.
+The odd replacements account for the ambiguity here.
+Theorem~\ref{thm:one} recognizes this equivalence class from a single
+entry. We assume one product law throughout on the full torus.
+Mixtures over partitions and laws on proper subtori lie outside the model.
+
+\subsection{Two steps in the inversion}\label{sec:route}
+
+First we recover the distribution of $N(x)$ separately for every $x$.
+Integrating a Fourier monomial over an arc contributes a factor
+$1/\pi$ for each nonzero coordinate frequency. At a rational multiple
+of $\pi$ the remaining factors are algebraic. Transcendence separates
+the different powers, provided the chosen count has lost none of them.
+The prime denominator ensures this and also makes one evaluation
+determine a whole trigonometric polynomial.
+
+Second we use the block structure. Separate count distributions give
+no joint observations at different radii. Yet their behaviour near
+zero and $\pi$ determines most of the block sizes. The derivative of
+the mean count supplies the missing information.
+
+A different use of one
+coefficient motivated the question. For the cubic Ising model, Tunguz
+\cite[abstract]{tunguz} recovers spontaneous magnetization in a limit
+of normalized ordinary coefficients at matching temperatures.
+
+\section{Recovering the blocks}\label{sec:blocks}\ReaderFocus{lem:basis}
+
+We start with the second step to see just which information the
+Fourier argument in Section~\ref{sec:fourier} must preserve.
+We record the kernel calculation to fix the reference measure.
+It will also give the joint gap determinant in the sampling argument.
+
+\begin{lemma}[Block intensities]\label{lem:basis}
+For the blocks of Definition~\ref{def:blocks}, the expected count
+per $\mathrm d\theta/\pi$ is $m$ for $A_m$. For $B_m,C_m,D_m$
+it is the sum of squares of the following lists, in the same order.
+\[
+ \big(\sqrt2\sin((j-\tfrac12)\theta)\big)_{j=1}^m,\quad
+ \big(\sqrt2\sin(j\theta)\big)_{j=1}^m,\quad
+ \big(1,(\sqrt2\cos(j\theta))_{j=1}^{m-1}\big).
+\]
+In each of the last three cases the joint folded density in random
+order is the squared evaluation determinant divided by $m!$.
+\uses{def:blocks}\end{lemma}\ReaderCites{meckes}
+\begin{proof}
+Rotation gives the first assertion. In the other cases each pair
+of roots gives $4(\cos\theta_i-\cos\theta_j)^2$. The additional
+single-coordinate factors are proportional to $\sin^2(\theta/2)$
+or $\sin^2\theta$. Removing the corresponding sine from each
+column leaves successive polynomials in $\cos\theta$ of degrees
+$0,\ldots,m-1$ by the trigonometric recurrence. The cosine list
+has these degrees directly. The Vandermonde formula gives
+proportionality, and the lists are orthonormal. Expanding both
+determinants and integrating all columns, or all except one, gives
+the normalization and the intensity.
+\end{proof}\uses{def:blocks}
+
+\begin{lemma}[Recovery from the count marginals]\label{lem:recover}\ReaderPlate{3}
+Within Definition~\ref{def:blocks}, all the one-variable laws of
+$N(x)$ together determine the averaged law. They determine the
+partition up to replacing $A_{2r+1}$ by $C_r+D_{r+1}$ and inversely
+for $r\ge1$, apart from the free coordinate convention.
+\uses{def:blocks}\end{lemma}\ReaderCites{yu,baikrains,rains}
+\begin{proof}
+The opposite count at width $x$ is $n-N(\pi-x)$ almost surely.
+Label zero by $+$ and $\pi$ by $-$. For each sign and $k=1,\ldots,n$ take the exponent of $x$ in the
+probability of at least $k$ hits as $x\downarrow0$. For a specified
+set of $k$ coordinates the exponent is $k+2b$, where $b$ counts
+positive roots whose characters equal one identically on that face.
+Indeed scaling the constrained angles by $x$ about the endpoint
+gives one nonzero squared linear form per forced root after removing
+$x^2$. Every remaining factor is nonzero almost everywhere on the
+face. Bounded convergence on the scaled box gives a positive limit.
+A finite union takes the least exponent.
+
+Subtract $k$ and divide by two. The successive increments from
+initial value zero are the sorted union of the block increments shown below.
+\[
+\begin{array}{c|cc}
+ & + & -\\ \hline
+ A_m&j-1&j-1\\
+ B_m&2j-1&2j-2\\
+ C_m&2j-1&2j-1\\
+ D_m&2j-2&2j-2
+\end{array}\qquad (1\le j\le m).
+\]
+These count the extra forced roots at the $j$th hit. Each list
+increases, so the cheapest $k$ entries can be taken in block prefixes.
+Replace $A_m$ temporarily by $C_{\lfloor m/2\rfloor}+D_{\lceil m/2\rceil}$
+with empty blocks omitted. This preserves both lists. At $2j-1$
+the minus multiplicity counts $C$ blocks of size at least $j$,
+and the excess on the plus side counts $B$ blocks of that size or
+larger. At $2j-2$ the plus multiplicity counts the corresponding
+$D$ blocks. Differencing recovers this temporary partition.
+
+Now differentiate $\pi\E N(x)$ to get the intensity. By
+Lemma~\ref{lem:basis}, $C_r+D_r$ contributes $2r-\cos(2rx)$ and
+$C_r+D_{r+1}$ contributes $2r+1$. Hence the actual intensity minus
+the temporary one has cosine coefficient at $2r$ equal to the number
+of original $A_{2r}$ blocks. Undo just those replacements.
+
+The odd identity is classical \cite[Proposition~8.11]{yu}.
+For a direct check, the $A_{2r+1}$ density is the squared modulus of the Fourier
+determinant on modes $-r,\ldots,r$ divided by $(2r+1)!$ by
+Vandermonde and orthogonality. Integrating a product of a common
+bounded folded test function gives its multiplication matrix
+determinant on these modes by expanding both determinants.
+Even and odd functions split the matrix into the cosine and sine
+lists for $D_{r+1}$ and $C_r$. The expectation thus factors.
+Taking the test function constant on each cell of an arbitrary
+finite partition determines all joint cell counts.
+\end{proof}\uses{def:blocks,lem:basis}
+
+\begin{example}[What the endpoint powers miss]\label{ex:intensity}\ReaderPlate{4}\ReaderInteractive{intensity}
+Take $A_2$ and compare it with $C_1+D_1$. At either endpoint the
+two lists of increments are both $0,1$. By Lemma~\ref{lem:basis}
+the intensities are $2$ and $2-\cos(2\theta)$. Integrating from zero
+to $x$ against $\dd\theta/\pi$ gives the difference of mean counts
+in the same order,
+\[
+ \frac{\sin(2x)}{2\pi}.
+\]
+At $\pi/3$ the difference is $\sqrt3/(4\pi)$. At $\pi/2$ the means agree (Figure~\ref{fig:means}). At $5\pi/17$ the first mean is larger,
+and Theorem~\ref{thm:one} tells us more. Each of the three probabilities
+separately distinguishes these laws, since $17>13$.
+\uses{lem:basis,lem:recover,thm:one}\end{example}
+
+\ReaderFigure{The horizontal line at height two lies above the curved intensity near zero and below it near the midpoint. Their signed area difference vanishes at the midpoint.}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.4cm,y=0.92cm,font=\small]
+\definecolor{arcblue}{HTML}{254C87}
+\definecolor{arcrust}{HTML}{AD3D28}
+\fill[arcblue!18] (0,2) -- (0,1) -- plot[domain=0:0.785398,samples=40] (\x,{2-cos(2*deg(\x))}) -- cycle;
+\fill[arcrust!18] (0.785398,2) -- plot[domain=0.785398:1.570796,samples=40] (\x,{2-cos(2*deg(\x))}) -- (1.570796,2) -- cycle;
+\draw (0,3.25) -- (0,0) -- (3.141593,0);
+\draw[densely dotted] (1.570796,0) -- (1.570796,3);
+\draw[arcblue,dashed,thick] (0,2) -- (3.141593,2);
+\draw[arcrust,thick] plot[domain=0:3.141593,samples=120] (\x,{2-cos(2*deg(\x))});
+\foreach \x/\lab in {0/0,0.785398/{\pi/4},1.570796/{\pi/2},2.356194/{3\pi/4},3.141593/{\pi}}
+  \draw (\x,0) -- ++(0,-0.06) node[below] {$\lab$};
+\foreach \y in {1,2,3} \node[left] at (0,\y) {$\y$};
+\end{tikzpicture}
+\caption{The dashed intensity of $A_2$ and the solid intensity of $C_1+D_1$.
+The two shaded regions have equal area, so the means agree at $\pi/2$.
+Stopping between $\pi/4$ and $\pi/2$ leaves a positive difference.}
+\label{fig:means}
+\end{figure}
+
+\subsection{From one entry to every radius}\label{sec:fourier}\ReaderPlate{2}\ReaderInteractive{coefficients}
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+First consider the larger class of Laurent polynomial densities on
+the product of $n$ circles, with respect to probability Haar measure.
+For any such density with rational coefficients
+and total absolute frequency at most $n(n+1)$ the entry determines the entire
+family of count distributions for arcs centred at $1$. The Weyl products have that
+bound. The sum of absolute values of a frequency vector
+is its scalar product with its coordinate signs, taking either
+sign at zero. Each factor has frequencies $0,\alpha,-\alpha$. Each pair of coordinates costs at most
+$|1-1|+|1+1|=2$ since the signs are equal or opposite.
+For a difference root alone the cost is also at most two.
+Single roots cost at most two per coordinate. Summing gives
+$n(n-1)+2n$. Normalization divides
+by an integer constant term.
+
+Write $c_\nu$ for the Laurent coefficients and put
+\[
+ F_s(x)=\sum_{|\operatorname{supp}\nu|=s}c_\nu
+ \prod_{\nu_j\ne0}\frac{\sin(\nu_jx)}{\nu_j}.
+\]
+Integrating each monomial on the circle against
+$1+(u-1)\mathbf1_{\{|\theta|<x\}}$, using principal angles, gives
+\begin{equation}\label{eq:generate}
+ \E u^{N(x)}=\sum_{s=0}^n(1+(x/\pi)(u-1))^{n-s}
+                 (u-1)^s\pi^{-s} F_s(x).
+\end{equation}
+At $x=p\pi/q$ all factors except the displayed powers of $\pi^{-1}$
+are polynomials in $u$ with algebraic coefficients. Equality of one
+coefficient separates the terms indexed by $s$ by transcendence of
+$\pi$ \cite{lindemann}. Indeed a polynomial relation over algebraic
+numbers would make $\pi$ algebraic over a number field. To see that no term is lost,
+put $a=p/q$ after extracting the coefficient. The expression
+$[u^k](1+a(u-1))^{n-s}(u-1)^s$ is an integer polynomial in $a$
+with leading coefficient $(-1)^{n-k}\binom nk$, indivisible by $q$.
+By the rational root test it cannot vanish at $p/q$.
+
+Thus each $F_s$ agrees at that angle. Multiplication by
+$(2\mathrm i)^s e^{\mathrm i n(n+1)x}$ turns its difference into a
+rational polynomial of degree at most $2n(n+1)$ in $e^{\mathrm i x}$.
+The root has order $q$ or $2q$. In the second case its negative
+has order $q$. A primitive $q$th root has degree $q-1$, since
+translating $1+u+\cdots+u^{q-1}$ by one gives a monic polynomial
+whose other coefficients are divisible by $q$ and whose constant
+term is $q$. In a monic integral factorization both nonconstant
+factors would reduce to powers of $u$ modulo $q$, forcing the
+constant term to be divisible by $q^2$.
+Since $q-1>2n(n+1)$, all these differences
+vanish identically. Equation~\eqref{eq:generate} now gives the
+count distribution for each radius. For Weyl blocks Lemma~\ref{lem:recover} now gives the joint law.
+\end{proof}\proves{thm:one}\uses{def:blocks,lem:recover}
+
+The centre matters. In one dimension compare $A_1$ and $C_1$ on the
+original circle. Their densities relative to uniform measure are
+$1$ and $1-\cos(2\theta)$. An arc of radius $\pi/7$ centred at angle
+$\pi/4$ gives the same hit probability for both, since the cosine term
+is odd about that centre. Yet the folded laws differ.
+
+\section{How many bits suffice?}\label{sec:precision}\ReaderFocus{prop:bits}
+
+The degree argument gives no estimate for the separation at the
+specified rational multiples of $\pi$. If we can randomize the radius,
+we can bound the precision needed for both the radius and the
+probability. We first find a point where the difference is large enough
+by evaluating the same Fourier sums on successive periods.
+
+\begin{proposition}[Precision at a random radius]\label{prop:bits}
+For the laws of Definition~\ref{def:blocks}, with probability at least
+$0.99$ over $x$ uniform on $[1,2]$, simultaneously for every
+$0\le k\le n$ and every two distinct averaged laws, the probabilities
+of $N(x)=k$ differ by at least $\exp(-O(n^{7/2}))$, with an absolute
+implied constant.
+\uses{def:blocks}\end{proposition}\ReaderCites{jensen}
+
+\begin{proof}
+Fix the pair and $k$. Write $h$ for the entire continuation of the
+probability difference given by
+Equation~\eqref{eq:generate}. Write $\Delta F_s$ for differences there.
+Use unaveraged densities since all tests are invariant. Each root
+factor has coefficient absolute sum four and there are at most
+$n^2$ factors. The normalizing constant is an integer between one
+and $4^{n^2}$, being the constant term.
+
+Each coordinate frequency has modulus at most $2(n-1)+2=2n$.
+Some $\Delta F_s$ is nonzero by Theorem~\ref{thm:one}.
+Its nonzero Fourier coefficients have modulus at least $1/Q$ for
+$Q=4^{2n^2}2^n((2n)!)^n$. Indeed multiplying by the two normalizing
+constants, $(2\mathrm i)^n$ and $((2n)!)^n$ clears all denominators
+into Gaussian integers. Fourier integration gives
+$|\Delta F_s(x_0)|\ge1/Q$ at some $x_0\in[0,2\pi]$.
+
+Periodicity freezes every $\Delta F_s$ at the points $x_0+2\pi j$,
+$0\le j\le n$. These are evaluations of the continuation, not
+probabilities outside the physical range. The values of $h$ there
+are linear combinations of $\pi^{-s}\Delta F_s(x_0)$ with matrix
+\[
+ \left([u^k](1+(x_0/\pi+2j)(u-1))^{n-s}(u-1)^s\right)_{j,s=0}^n.
+\]
+Its determinant has absolute value at least one by the
+nonzero integer leading coefficients of successive degrees and the Vandermonde
+product of the node differences. Its entries have modulus at most
+$B=(10(n+1))^n$ by the binomial formula. Cofactors are bounded by
+$n! B^n$. Thus at one such point $w$,
+\[
+ |h(w)|\ge ((n+1)!\, B^n\pi^n Q)^{-1}
+           =\exp(-O(n^2\log(n+1))).
+\]
+
+Put $R=n+1$. On the disk of radius $24R$ around $w$,
+$|h|\le H=\exp(O(n^3))$. Indeed the total frequency is at most
+$2n^2$, and the remaining polynomial and coefficient absolute sums
+cost at most $4^{n^2}\exp(O(n\log(n+1)))$ up to absolute factors.
+Jensen's formula \cite[(8)]{jensen} bounds the number of zeros within $16R$ of $w$
+by $\log(H/|h(w)|)/\log(3/2)=O(n^3)$, counting multiplicities
+and taking a limiting outer radius if necessary.
+Divide $h$ by the corresponding radius-$24R$ Blaschke factors.
+The quotient has modulus at most $H$ by the maximum principle
+and is zero-free inside radius $16R$. Harnack's inequality applied
+to the logarithm of $H$ divided by its modulus gives an upper
+bound $7\log(H/|h(w)|)$ for that logarithm within $12R$ of $w$.
+Indeed the Poisson kernel relative to its central value is at most
+$(16+12)/(16-12)=7$ in the limiting disk, and division can only
+increase the modulus at the centre. This smaller disk contains $[1,2]$. At distance at least $\delta$
+from a removed zero its factor has modulus at least
+$24R\delta/((24R)^2+12R\cdot16R)=\delta/(32R)$ there.
+
+There are at most $\exp(O(\sqrt n))$ partitions. Evaluate
+$\prod_{j\ge1}(1-e^{-jt})^{-4}$ at $t=n^{-1/2}$ and multiply by
+$e^{nt}$, using $\sum_{j\ge1}1/(j(e^{jt}-1))\le\pi^2/(6t)$
+for the logarithm before the factor four. Let $P$ be the number
+of removed zeros over all distinct pairs and all $k$, with
+multiplicity. Taking $\delta=1/(200(1+P))$ loses at most $0.01$
+in length. Each of the $O(n^3)$ factors for a given comparison
+costs at most $\log(32R/\delta)=O(\sqrt n)$ in negative log
+modulus on the remaining set.
+\end{proof}\uses{def:blocks,thm:one,eq:generate}
+
+Thus rounding to a suitably large absolute multiple of $n^{7/2}$
+binary places separates the candidates on the same event. We can
+also round the radius. By Lemma~\ref{lem:basis} the intensity is
+at most $2n$ relative to $\dd\theta/\pi$. A count can change only
+if an angle falls between the two cutoffs. Bounding that probability
+by the expected number there gives a Lipschitz constant $2n/\pi$
+for each count probability.
+
+Suppose the separation is at least $\varepsilon$ at the true radius.
+Errors at most $\pi\varepsilon/(16n)$ in the radius and $\varepsilon/8$ in the
+probability leave the true candidate within $\varepsilon/4$ of the reported
+value. Every other candidate is at distance at least $3\varepsilon/4$.
+Thus the same order of bits suffices for each input. This gives no
+bound on the time needed to enumerate the candidates.
