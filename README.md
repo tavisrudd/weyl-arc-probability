@@ -1,5 +1,7 @@
 # One Arc Count Probability Determines a Classical Weyl Law
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25768143-blue.svg)](https://doi.org/10.5281/zenodo.25768143) · Originally published 2026-12-29 ([10.5281/zenodo.25768144](https://doi.org/10.5281/zenodo.25768144))
+
 Tavis Rudd · December 2026
 
 [Manuscript (PDF)](https://tavisrudd.github.io/weyl-arc-probability/main.pdf) · [Visual guide (PDF)](https://tavisrudd.github.io/weyl-arc-probability/visual_proof/arc-guide.pdf) · [TeX source](main.tex)
@@ -80,7 +82,7 @@ AI-assisted material, and assumes responsibility for all content.
 
 ## Citation
 
-Tavis Rudd, *One Arc Count Probability Determines a Classical Weyl Law*, December 2026.
+Tavis Rudd, *One Arc Count Probability Determines a Classical Weyl Law*, December 2026, DOI [10.5281/zenodo.25768143](https://doi.org/10.5281/zenodo.25768143).
 
 ## License
 
